@@ -1,0 +1,11 @@
+[Unit]
+Description=Mantener visible el menu de GRUB
+ConditionPathExists=/boot/grub2
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/bin/grub2-editenv - unset menu_auto_hide
+ExecStart=-/bin/sh -c 'echo "set timeout=15" > /boot/grub2/user.cfg'
+
+[Install]
+WantedBy=multi-user.target
