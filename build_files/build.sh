@@ -31,3 +31,14 @@ systemctl enable podman.socket
 
 ### 5) Limpieza
 dnf5 clean all
+### 6) Steam sin autoarranque + Menu de GRUB visible 15 segundos
+rm -f /etc/xdg/autostart/steam.desktop
+mkdir -p /etc/xdg/autostart
+cat > /etc/xdg/autostart/steam.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Steam
+Hidden=true
+EOF
+
+systemctl enable grub-menu-visible.service
